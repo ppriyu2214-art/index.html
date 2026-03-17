@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efsan Industrial Fans</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;color:#2b2b2b;background:#fff}
+h1,h2,h3,h4,h5,h6{font-family:'Raleway',sans-serif}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+:root{--red:#a11e21;--dark:#2b2b2b;--mid:#191919;--light:#f4f4f4;--border:#e0e0e0}
+
+/* HEADER */
+#hdr{position:fixed;top:0;left:0;right:0;z-index:999;padding:16px 72px;transition:background .3s}
+#hdr.scrolled{background:rgba(43,43,43,.88);backdrop-filter:blur(8px)}
+#hdr.mob-open{background:rgba(43,43,43,.97)}
+.h-in{max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.h-logo img{height:44px}
+.h-nav{display:flex;align-items:center;gap:20px}
+.ni{position:relative}
+.ni>a,.ni>button{color:#fff;font-size:13.5px;font-weight:500;padding:6px 0;background:none;border:none;border-bottom:1px solid transparent;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:color .2s,border-color .2s;font-family:'Open Sans',sans-serif}
+.ni>a:hover,.ni>button:hover{color:var(--red);border-bottom-color:var(--red)}
+.ni svg.ch{width:11px;height:11px;transition:transform .2s}
+.ni:hover svg.ch{transform:rotate(180deg)}
+.dd{position:absolute;top:calc(100%+20px);left:50%;transform:translateX(-50%) translateY(-8px);min-width:280px;background:#fff;border-radius:16px;box-shadow:4px 4px 24px 10px rgba(28,28,28,.12);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;overflow:hidden}
+.ni:hover .dd{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.dd a{display:block;padding:13px 18px;font-size:13px;color:#2b2b2b;border-bottom:1px solid #f2f2f2;transition:background .15s,color .15s}
+.dd a:last-child{border-bottom:none}
+.dd a:hover{background:rgba(161,30,33,.07);color:var(--red)}
+.h-cta{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-size:13.5px;font-weight:600;padding:16px 28px;border-radius:3px;transition:opacity .2s;white-space:nowrap}
+.h-cta:hover{opacity:.9}
+.ham{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:6px}
+.ham svg{width:25px;height:25px}
+.mob-menu{display:none;background:rgba(28,28,28,.97);overflow-y:auto;max-height:80vh;border-top:1px solid rgba(255,255,255,.1)}
+.mob-menu.open{display:block}
+.mob-inner{padding:10px 16px}
+.mob-item>a,.mob-item>button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 12px;color:rgba(255,255,255,.9);font-size:14px;font-weight:500;background:none;border:none;cursor:pointer;font-family:'Open Sans',sans-serif}
+.mob-sub{display:none;padding-left:14px}
+.mob-sub.open{display:block}
+.mob-sub a{display:block;padding:8px 12px;font-size:13px;color:rgba(255,255,255,.65)}
+.mob-sub a:hover{color:#fff}
+.mob-foot{padding:12px 16px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:flex-end}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-fb{position:absolute;inset:0;background:url('https://efsan.com/wp-content/uploads/2025/06/ccr-fan-blover-2.webp') center/cover;z-index:0;display:none}
+.hero-ov{position:absolute;inset:0;background:rgba(43,43,43,.3);z-index:1}
+.hero-ct{position:relative;z-index:2;padding:170px 120px;max-width:900px}
+.hero-eye{font-size:16px;color:#fff;margin-bottom:16px}
+.hero h1{font-size:60px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:48px}
+.hero-btns{display:flex;gap:20px;flex-wrap:wrap}
+.btn-r{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-size:14px;font-weight:600;padding:16px 32px;border-radius:3px;transition:opacity .2s}
+.btn-r:hover{opacity:.9}
+.btn-o{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-size:14px;font-weight:600;padding:16px 32px;border-radius:3px;border:2px solid rgba(255,255,255,.6);transition:opacity .2s}
+.btn-o:hover{opacity:.85}
+
+/* QUICK CARDS */
+.qc{padding:48px 0 24px;background:#fff}
+.qc-in{max-width:1442px;margin:0 auto;padding:0 72px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.qcard{display:block;border-radius:20px;overflow:hidden;padding-bottom:20px;transition:box-shadow .3s;cursor:pointer}
+.qcard:hover{box-shadow:0 8px 32px rgba(0,0,0,.1)}
+.qc-img{border-radius:15px;overflow:hidden;margin-bottom:28px}
+.qc-img img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s}
+.qcard:hover .qc-img img{transform:scale(1.04)}
+.qc-row{display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.qc-row h5{font-size:20px;font-weight:700;flex:1;padding:0 8px}
+.qc-ic{color:var(--red);flex-shrink:0;padding-right:8px}
+.qc-ic svg{width:48px;height:48px}
+.qc-desc{padding:12px 20px 0;font-size:14px;color:#6b5e5e;line-height:1.6;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .5s}
+.qcard:hover .qc-desc{opacity:1;transform:translateY(0)}
+.qc-sep{margin:10px 12px 0;border:none;border-top:1px solid var(--border);transform:translateY(-24px);transition:transform .5s}
+.qcard:hover .qc-sep{transform:translateY(-8px)}
+
+/* ABOUT PREVIEW */
+.about-prev{padding:60px 0;background:#fff}
+.sec-in{max-width:1442px;margin:0 auto;padding:0 72px}
+.sec-eye{font-size:15px;font-weight:500;color:#2b2b2b;margin-bottom:16px}
+.sec-h2{font-size:42px;font-weight:800;color:#2b2b2b;line-height:1.2;margin-bottom:32px}
+.sec-sep{border:none;border-top:1px solid var(--border);margin-bottom:32px}
+.about-grid{display:grid;grid-template-columns:45% 55%;gap:32px;align-items:start}
+.about-img img{width:100%;border-radius:20px}
+.about-txt h4{font-size:22px;font-weight:700;color:#2b2b2b;line-height:1.4;margin-bottom:20px}
+.about-txt p{font-size:15px;color:#6b5e5e;line-height:1.75;margin-bottom:16px}
+.btn-more{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-size:14px;font-weight:600;padding:14px 28px;border-radius:3px;margin-top:8px;transition:opacity .2s}
+.btn-more:hover{opacity:.9}
+
+/* SOL PREVIEW */
+.sol-prev{padding:60px 0;background:#fff}
+.sol-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sol-card{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:3/2;display:block;cursor:pointer}
+.sol-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sol-card:hover img{transform:scale(1.06)}
+.sol-cap{position:absolute;inset:0;background:rgba(25,25,25,.6);display:flex;align-items:flex-end;padding:20px;opacity:0;transition:opacity .3s}
+.sol-card:hover .sol-cap{opacity:1}
+.sol-cap h4{font-size:18px;font-weight:700;color:#fff}
+.sol-all{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-size:14px;font-weight:600;padding:14px 28px;border-radius:3px;margin-top:28px;transition:opacity .2s}
+.sol-all:hover{opacity:.9}
+
+/* BLOG PREVIEW */
+.blog-prev{padding:60px 0;background:#fff}
+.blog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.bcard{background:var(--light);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;padding-bottom:40px;transition:box-shadow .3s}
+.bcard:hover{box-shadow:0 8px 32px rgba(0,0,0,.1)}
+.bimg-w{position:relative;flex-shrink:0}
+.bimg-w a{display:block;overflow:hidden;border-radius:20px}
+.bimg-w img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .4s}
+.bcard:hover .bimg-w img{transform:scale(1.04)}
+.bdate{position:absolute;bottom:0;right:16px;background:var(--red);color:#fff;text-align:center;border-radius:12px;padding:8px 12px;min-width:58px;transition:transform .5s;z-index:2}
+.bcard:hover .bdate{transform:translateY(44px)}
+.bday{font-size:30px;font-weight:800;font-family:'Raleway',sans-serif;line-height:1}
+.bmon{font-size:11px;font-weight:600}
+.bbody{padding:32px 32px 0;flex:1;display:flex;flex-direction:column}
+.bcat{font-size:12px;color:#6b5e5e;margin-bottom:12px}
+.bcat a{color:var(--red);font-weight:600}
+.btitle{font-size:18px;font-weight:700;color:#2b2b2b;line-height:1.4;flex:1;font-family:'Raleway',sans-serif}
+.btitle a:hover{color:var(--red)}
+.bsep{min-height:20px;flex:1}
+.bread{display:inline-flex;align-items:center;gap:6px;margin:0 32px;font-size:13px;font-weight:600;color:#6b5e5e;border-bottom:1px solid #ccc;padding-bottom:10px;transition:color .2s,border-color .2s}
+.bread:hover{color:var(--red);border-bottom-color:var(--red)}
+
+/* FOOTER */
+.fw{background:var(--mid);line-height:0}
+.fw svg{display:block;width:100%}
+.footer{background:var(--mid);padding:48px 0 72px}
+.fcols{max-width:1442px;margin:0 auto;padding:0 72px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.4fr .8fr;gap:40px}
+.fc h5{font-size:18px;font-weight:700;color:var(--red);font-family:'Raleway',sans-serif;margin-bottom:24px;font-style:italic}
+.fc-info p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:4px}
+.fc-info a{color:rgba(255,255,255,.75)}
+.fc-info a:hover{color:#fff}
+.fc-ph{font-size:17px;font-weight:700;color:#fff;margin-top:14px;margin-bottom:4px}
+.fc-hr{font-size:13px;color:rgba(255,255,255,.55)}
+.fc ul{list-style:none}
+.fc ul li{margin-bottom:16px}
+.fc ul a{font-size:13.5px;color:rgba(255,255,255,.75);line-height:1.4;display:block;transition:color .2s}
+.fc ul a:hover{color:#fff}
+.fbar{background:#272727;padding:0}
+.fbar-in{max-width:1442px;margin:0 auto;padding:16px 72px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.fbar-logo img{height:36px}
+.fbar-tag{flex:1;padding-left:20px;font-size:20px;font-weight:700;color:#fff;font-family:'Raleway',sans-serif;border-left:1px solid rgba(255,255,255,.15)}
+.fbar-call{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;font-size:14px;font-weight:600;padding:12px 24px;border:2px solid rgba(255,255,255,.45);border-radius:3px;transition:background .2s,border-color .2s}
+.fbar-call:hover{background:var(--red);border-color:var(--red)}
+.fcopy{background:var(--mid);border-top:1px solid #111;padding:24px 0}
+.fcopy-in{max-width:1442px;margin:0 auto;padding:0 72px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.copy-t{font-size:13px;color:rgba(224,224,224,.4)}
+.copy-t a{color:rgba(224,224,224,.4)}
+.copy-t a:hover{color:rgba(224,224,224,.8)}
+.socs{display:flex;gap:8px}
+.soc{width:34px;height:34px;border-radius:7px;background:#2b2b2b;display:flex;align-items:center;justify-content:center;color:#ccc;transition:background .2s,color .2s}
+.soc:hover{background:var(--red);color:#fff}
+.soc svg{width:15px;height:15px}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  #hdr{padding:16px 30px}
+  .h-nav,.h-cta{display:none}
+  .ham{display:block}
+  .hero-ct{padding:100px 40px}
+  .hero h1{font-size:42px}
+  .qc-in{padding:0 30px;grid-template-columns:repeat(2,1fr)}
+  .sec-in{padding:0 30px}
+  .sol-grid{grid-template-columns:repeat(2,1fr)}
+  .blog-grid{grid-template-columns:repeat(2,1fr)}
+  .fcols{padding:0 30px;grid-template-columns:repeat(2,1fr)}
+  .fbar-in{padding:16px 30px}
+  .fcopy-in{padding:0 30px}
+}
+@media(max-width:640px){
+  #hdr{padding:14px 16px}
+  .hero-ct{padding:80px 20px}
+  .hero h1{font-size:32px}
+  .hero-btns{flex-direction:column;align-items:flex-start}
+  .qc-in{padding:0 16px;grid-template-columns:1fr;gap:16px}
+  .sec-in{padding:0 16px}
+  .sec-h2{font-size:28px}
+  .about-grid{grid-template-columns:1fr}
+  .sol-grid{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr}
+  .fcols{padding:0 16px;grid-template-columns:1fr}
+  .fbar-in{padding:16px;flex-direction:column;align-items:flex-start}
+  .fbar-tag{border-left:none;padding-left:0;font-size:16px}
+  .fcopy-in{padding:0 16px;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+<div class="h-in">
+  <a href="index.html" class="h-logo"><img src="https://efsan.com/wp-content/uploads/2025/05/efsan-logo.png" alt="Efsan"></a>
+  <nav class="h-nav">
+    <div class="ni"><a href="about.html">About Us <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="dd">
+        <a href="about.html">About Efsan</a>
+        <a href="about.html#vision">Our Vision</a>
+        <a href="about.html#mission">Our Mission</a>
+        <a href="about.html#quality">Quality Policy</a>
+      </div>
+    </div>
+    <div class="ni"><a href="products.html">Products <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="dd">
+        <a href="products.html#radial">Radial Fans</a>
+        <a href="products.html#exproof">Ex-Proof Fan / Blower</a>
+        <a href="products.html#mvr">MVR Blower</a>
+        <a href="products.html#ccr">CCR Blower Unit</a>
+        <a href="products.html#turbo">Turbo Compressor / Blower</a>
+        <a href="products.html#plastic">Plastic Fans</a>
+      </div>
+    </div>
+    <div class="ni"><a href="solutions.html">Solutions <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="dd">
+        <a href="solutions.html#oilgas">Oil & Gas Fan Solutions</a>
+        <a href="solutions.html#chemical">Chemical Industry</a>
+        <a href="solutions.html#cement">Cement Plant</a>
+        <a href="solutions.html#recycling">Recycling Plant</a>
+        <a href="solutions.html#food">Food Industry</a>
+        <a href="solutions.html#mining">Mining & Metallurgy</a>
+        <a href="solutions.html#marine">Marine & Ship</a>
+        <a href="solutions.html#power">Power Plant</a>
+      </div>
+    </div>
+    <div class="ni"><a href="blog.html">Blog</a></div>
+  </nav>
+  <a href="https://efsan.com/en/contact/" class="h-cta">Contact <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg></a>
+  <button class="ham" onclick="toggleMob()" aria-label="Menu">
+    <svg id="hico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <svg id="cico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+</div>
+<div class="mob-menu" id="mob-menu">
+  <div class="mob-inner">
+    <div class="mob-item"><a href="about.html">About Us</a></div>
+    <div class="mob-item"><a href="products.html">Products</a></div>
+    <div class="mob-item"><a href="solutions.html">Solutions</a></div>
+    <div class="mob-item"><a href="blog.html">Blog</a></div>
+    <div class="mob-item"><a href="https://efsan.com/en/contact/">Contact</a></div>
+  </div>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <video autoplay muted loop playsinline id="hv" poster="https://efsan.com/wp-content/uploads/2025/06/ccr-fan-blover-2.webp">
+    <source src="https://efsan.com/wp-content/uploads/2025/09/efsan-video-new.mp4" type="video/mp4">
+  </video>
+  <div class="hero-fb" id="hfb"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-ct">
+    <p class="hero-eye">25 Years of Experience and Engineering to Manage the Air</p>
+    <h1>Industrial Fans<br>and Fan Systems Efsan</h1>
+    <div class="hero-btns">
+      <a href="solutions.html" class="btn-r">Our Solutions →</a>
+      <a href="products.html" class="btn-o">Our Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK CARDS -->
+<section class="qc">
+<div class="qc-in">
+  <a href="products.html" class="qcard">
+    <div class="qc-img"><img src="https://efsan.com/wp-content/uploads/2025/05/ana-sayfa-urunler.webp" alt="Products" loading="lazy"></div>
+    <div class="qc-row"><h5>Our Products</h5><div class="qc-ic"><svg viewBox="0 0 64 64" fill="none" stroke="#a11e21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="8"/><line x1="32" y1="4" x2="32" y2="16"/><line x1="32" y1="48" x2="32" y2="60"/><line x1="4" y1="32" x2="16" y2="32"/><line x1="48" y1="32" x2="60" y2="32"/></svg></div></div>
+    <p class="qc-desc">MVR Fan Systems – Radial Fans – Ex-Proof Fans – Turbo Compressors – High Temperature Fans – HVLS Fans</p>
+    <hr class="qc-sep">
+  </a>
+  <a href="solutions.html" class="qcard">
+    <div class="qc-img"><img src="https://efsan.com/wp-content/uploads/2025/05/anasayfa-cozumler2.webp" alt="Solutions" loading="lazy"></div>
+    <div class="qc-row"><h5>Our Solutions</h5><div class="qc-ic"><svg viewBox="0 0 64 64" fill="none" stroke="#a11e21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48 L20 20 L32 36 L44 16 L56 40"/><circle cx="20" cy="20" r="4"/><circle cx="32" cy="36" r="4"/><circle cx="44" cy="16" r="4"/></svg></div></div>
+    <p class="qc-desc">Oil & Gas – Chemical Industry – Cement Factories – Recycling Plants – Food Industry – Mining & Metallurgy</p>
+    <hr class="qc-sep">
+  </a>
+  <a href="https://efsan.com/en/projects/" class="qcard">
+    <div class="qc-img"><img src="https://efsan.com/wp-content/uploads/2025/05/home-proje.webp" alt="Projects" loading="lazy"></div>
+    <div class="qc-row"><h5>Our Projects</h5><div class="qc-ic"><svg viewBox="0 0 64 64" fill="none" stroke="#a11e21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="22" height="32"/><rect x="34" y="16" width="22" height="40"/><rect x="14" y="32" width="10" height="10"/><rect x="40" y="24" width="10" height="10"/><line x1="4" y1="56" x2="60" y2="56"/></svg></div></div>
+    <p class="qc-desc">Ongoing Projects – Completed Projects – International References – Industrial Fan Installations Worldwide</p>
+    <hr class="qc-sep">
+  </a>
+  <a href="https://efsan.com/en/services/" class="qcard">
+    <div class="qc-img"><img src="https://efsan.com/wp-content/uploads/2025/05/hizmerlerimiz-home-v1.webp" alt="Services" loading="lazy"></div>
+    <div class="qc-row"><h5>Our Services</h5><div class="qc-ic"><svg viewBox="0 0 64 64" fill="none" stroke="#a11e21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="10"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"/></svg></div></div>
+    <p class="qc-desc">Engineering & Design – R&D – Maintenance & Service – Spare Parts – Optimization – Test & Measurement</p>
+    <hr class="qc-sep">
+  </a>
+</div>
+</section>
+
+<!-- ABOUT PREVIEW -->
+<section class="about-prev">
+<div class="sec-in">
+  <p class="sec-eye">25 Years of Experience and Engineering: Technology That Controls the Air</p>
+  <h2 class="sec-h2">Efsan Machine Industry –<br>Industrial Fans and Fan Systems</h2>
+  <hr class="sec-sep">
+  <div class="about-grid">
+    <div class="about-img"><img src="https://efsan.com/wp-content/uploads/2025/05/MVR-Fan-Hakkimizda.jpg" alt="About Efsan" loading="lazy" style="border-radius:20px"></div>
+    <div class="about-txt">
+      <h4>EFSAN Machine Industry and Trade Co., Ltd. manufactures industrial fan systems, complete fan units, control panels, soundproof enclosures, and silencer systems.</h4>
+      <p>With our modern facilities and expert technical team, we offer custom design and engineering services in areas such as concentrator units, power plant systems, and circulation solutions.</p>
+      <p>Our high-performance radial fans can reach a flow rate of up to 1,800,000 m³/h and can operate at pressures of up to 45 kPa in single-stage and 160 kPa in multi-stage models.</p>
+      <a href="about.html" class="btn-more">Learn More About Us →</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SOLUTIONS PREVIEW -->
+<section class="sol-prev">
+<div class="sec-in">
+  <p class="sec-eye">We Offer Solutions for You…</p>
+  <h2 class="sec-h2">Our Solutions</h2>
+  <hr class="sec-sep">
+  <div class="sol-grid">
+    <a href="solutions.html#oilgas" class="sol-card"><img src="https://efsan.com/wp-content/uploads/2025/05/petrol-gaz-endustrisi.webp" alt="Oil & Gas" loading="lazy"><div class="sol-cap"><h4>Oil & Gas</h4></div></a>
+    <a href="solutions.html#chemical" class="sol-card"><img src="https://efsan.com/wp-content/uploads/2025/05/kimya-endustrisi.webp" alt="Chemical" loading="lazy"><div class="sol-cap"><h4>Chemical Industry</h4></div></a>
+    <a href="solutions.html#cement" class="sol-card"><img src="https://efsan.com/wp-content/uploads/2025/05/Cimento-fabrikalari.webp" alt="Cement" loading="lazy"><div class="sol-cap"><h4>Cement Factories</h4></div></a>
+    <a href="solutions.html#power" class="sol-card"><img src="https://efsan.com/wp-content/uploads/2025/05/enerji-santrali.webp" alt="Power" loading="lazy"><div class="sol-cap"><h4>Power Plants</h4></div></a>
+  </div>
+  <a href="solutions.html" class="sol-all">View All Solutions →</a>
+</div>
+</section>
+
+<!-- BLOG PREVIEW -->
+<section class="blog-prev">
+<div class="sec-in">
+  <div style="text-align:center;margin-bottom:40px">
+    <p class="sec-eye">Industry and Company News</p>
+    <h2 class="sec-h2">Blog Posts and News</h2>
+  </div>
+  <div class="blog-grid">
+    <div class="bcard">
+      <div class="bimg-w"><a href="blog.html#post1"><img src="https://efsan.com/wp-content/uploads/2025/05/Radtal-Fanlar_07.webp" alt="API 673" loading="lazy"></a><div class="bdate"><div class="bday">13</div><div class="bmon">Mar</div></div></div>
+      <div class="bbody"><p class="bcat">Category : <a href="blog.html">Uncategorized</a></p><h3 class="btitle"><a href="blog.html#post1">What is API 673? Centrifugal Fan Standards in the Oil and Gas Industry</a></h3><div class="bsep"></div></div>
+      <a href="blog.html#post1" class="bread">Read More →</a>
+    </div>
+    <div class="bcard">
+      <div class="bimg-w"><a href="blog.html#post2"><img src="https://efsan.com/wp-content/uploads/2025/05/enerji-santrali.webp" alt="Power Plant" loading="lazy"></a><div class="bdate"><div class="bday">6</div><div class="bmon">Mar</div></div></div>
+      <div class="bbody"><p class="bcat">Category : <a href="blog.html">Uncategorized</a></p><h3 class="btitle"><a href="blog.html#post2">Power Plant Fan Systems: The Definitive Guide for Thermal, Biomass and Waste Incineration Plants</a></h3><div class="bsep"></div></div>
+      <a href="blog.html#post2" class="bread">Read More →</a>
+    </div>
+    <div class="bcard">
+      <div class="bimg-w"><a href="blog.html#post3"><img src="https://efsan.com/wp-content/uploads/2026/02/mvr.jpg" alt="MVR" loading="lazy"></a><div class="bdate"><div class="bday">27</div><div class="bmon">Feb</div></div></div>
+      <div class="bbody"><p class="bcat">Category : <a href="blog.html">Uncategorized</a></p><h3 class="btitle"><a href="blog.html#post3">Field Observations in Mechanical Vapor Recompression (MVR) Evaporator Applications</a></h3><div class="bsep"></div></div>
+      <a href="blog.html#post3" class="bread">Read More →</a>
+    </div>
+    <div class="bcard">
+      <div class="bimg-w"><a href="blog.html#post4"><img src="https://efsan.com/wp-content/uploads/2025/08/primer-hava-fani-yuksek-basincli-fan-2.jpg" alt="High Pressure" loading="lazy"></a><div class="bdate"><div class="bday">21</div><div class="bmon">Feb</div></div></div>
+      <div class="bbody"><p class="bcat">Category : <a href="blog.html">Uncategorized</a></p><h3 class="btitle"><a href="blog.html#post4">High Pressure Fan in Industrial Facilities</a></h3><div class="bsep"></div></div>
+      <a href="blog.html#post4" class="bread">Read More →</a>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:36px"><a href="blog.html" class="btn-more">View All Posts →</a></div>
+</div>
+</section>
+
+<!-- FOOTER WAVE -->
+<div class="fw"><svg viewBox="0 0 1440 80" height="80" preserveAspectRatio="none"><path fill="#191919" d="M0,80 L0,40 Q360,0 720,40 Q1080,80 1440,20 L1440,80 Z"/></svg></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="fcols">
+  <div class="fc"><h5>Contact Information</h5><div class="fc-info"><p>Topraklik Mah. Kayalık Cad.<br>No:41/1 Inci Plaza Kat:6 D:11<br>Pamukkale / Denizli</p><p style="margin-top:10px"><a href="mailto:info@efsan.com">info@efsan.com</a></p></div><div class="fc-ph">+90 258 264 00 76</div><div class="fc-hr">Monday – Friday | 08:00 – 18:00</div></div>
+  <div class="fc"><h5>Services</h5><ul><li><a href="https://efsan.com/en/services/engineering-design-optimization/">Engineering / Design</a></li><li><a href="https://efsan.com/en/services/maintenance-service-spare-parts/">Maintenance / Spare Parts</a></li><li><a href="https://efsan.com/en/services/test-measurement/">Test / Measurement</a></li><li><a href="https://efsan.com/en/services/assembly-commissioning/">Assembly / Commissioning</a></li></ul></div>
+  <div class="fc"><h5>Products</h5><ul><li><a href="products.html#ccr">CCR Blower Unit</a></li><li><a href="products.html#mvr">MVR Blower</a></li><li><a href="products.html#radial">Radial Fans</a></li><li><a href="products.html#exproof">Ex-Proof Fan / Blower</a></li><li><a href="products.html#turbo">Turbo Compressor</a></li><li><a href="products.html#plastic">Plastic Fans</a></li></ul></div>
+  <div class="fc"><h5>Solutions</h5><ul><li><a href="solutions.html#oilgas">Oil & Gas Fan Solutions</a></li><li><a href="solutions.html#chemical">Chemical Industry</a></li><li><a href="solutions.html#cement">Cement Plant</a></li><li><a href="solutions.html#recycling">Recycling Plant</a></li><li><a href="solutions.html#food">Food Industry</a></li><li><a href="solutions.html#marine">Marine & Ship</a></li><li><a href="solutions.html#power">Power Plant</a></li></ul></div>
+  <div class="fc"><h5>Information</h5><ul><li><a href="about.html">About Us</a></li><li><a href="https://efsan.com/en/quality-certificates-certifications/">Quality Certificates</a></li><li><a href="https://efsan.com/en/career/">Career</a></li><li><a href="blog.html">Blog</a></li><li><a href="https://efsan.com/en/projects/">Projects</a></li><li><a href="https://efsan.com/en/contact/">Contact</a></li></ul></div>
+</div>
+</footer>
+<div class="fbar"><div class="fbar-in"><div class="fbar-logo"><a href="index.html"><img src="https://efsan.com/wp-content/uploads/2025/05/efsan-logo-2.png" alt="Efsan"></a></div><div class="fbar-tag">25 Years of Experience and Engineering to Manage the Air</div><a href="https://efsan.com/en/contact/" class="fbar-call">Call Us →</a></div></div>
+<div class="fcopy"><div class="fcopy-in"><p class="copy-t">© 2012 - 2026 EFSAN MAKİNA SAN. and TİC. LTD. ŞTİ. All Rights Reserved</p><div class="socs"><a href="https://www.facebook.com/efsanmak" class="soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a><a href="https://www.instagram.com/efsanmakina/" class="soc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="https://www.youtube.com/@EfsanMakina" class="soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></a><a href="https://www.linkedin.com/company/efsanmachine/" class="soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a></div></div></div>
+
+<script>
+const hdr=document.getElementById('hdr');
+window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>60),{passive:true});
+let mo=false;
+function toggleMob(){mo=!mo;document.getElementById('mob-menu').classList.toggle('open',mo);hdr.classList.toggle('mob-open',mo);document.getElementById('hico').style.display=mo?'none':'block';document.getElementById('cico').style.display=mo?'block':'none';}
+document.getElementById('hv').addEventListener('error',()=>{document.getElementById('hv').style.display='none';document.getElementById('hfb').style.display='block';});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}}),{threshold:.08});
+document.querySelectorAll('.qcard,.sol-card,.bcard').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .5s ease,transform .5s ease,box-shadow .3s';obs.observe(el);});
+</script>
+</body>
+</html>

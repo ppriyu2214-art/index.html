@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Us - Efsan Industrial Fans</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Open Sans',sans-serif;color:#2b2b2b;background:#fff}
+h1,h2,h3,h4,h5{font-family:'Raleway',sans-serif}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+:root{--red:#a11e21;--mid:#191919;--light:#f4f4f4;--border:#e0e0e0}
+#hdr{position:fixed;top:0;left:0;right:0;z-index:999;padding:16px 72px;background:rgba(43,43,43,.95);backdrop-filter:blur(8px)}
+.h-in{max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.h-logo img{height:44px}
+.h-nav{display:flex;align-items:center;gap:20px}
+.ni>a{color:#fff;font-size:13.5px;font-weight:500;padding:6px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:4px;transition:color .2s,border-color .2s}
+.ni>a:hover{color:var(--red);border-bottom-color:var(--red)}
+.h-cta{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-size:13.5px;font-weight:600;padding:16px 28px;border-radius:3px;transition:opacity .2s}
+.h-cta:hover{opacity:.9}
+.ham{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:6px}
+.ham svg{width:25px;height:25px}
+.mob-menu{display:none;background:rgba(28,28,28,.97);overflow-y:auto;max-height:80vh;border-top:1px solid rgba(255,255,255,.1)}
+.mob-menu.open{display:block}
+.mob-inner{padding:10px 16px}
+.mob-item>a{display:flex;padding:10px 12px;color:rgba(255,255,255,.9);font-size:14px;font-weight:500}
+.page-hero{margin-top:76px;background:linear-gradient(135deg,#1c1c1c,#a11e21);padding:80px 72px;position:relative;overflow:hidden}
+.page-hero::after{content:'';position:absolute;inset:0;background:url('https://efsan.com/wp-content/uploads/2025/05/MVR-Fan-Hakkimizda.jpg') center/cover;opacity:.12;z-index:0}
+.page-hero-ct{position:relative;z-index:1;max-width:700px}
+.page-hero p{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:12px;letter-spacing:.5px;text-transform:uppercase}
+.page-hero h1{font-size:52px;font-weight:800;color:#fff;line-height:1.15}
+.breadcrumb{position:relative;z-index:1;margin-top:20px;font-size:13px;color:rgba(255,255,255,.6)}
+.breadcrumb a{color:rgba(255,255,255,.6);transition:color .2s}
+.breadcrumb a:hover{color:#fff}
+.breadcrumb span{color:rgba(255,255,255,.4);margin:0 8px}
+.sec{padding:70px 0}
+.sec-in{max-width:1442px;margin:0 auto;padding:0 72px}
+.sec-eye{font-size:14px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.sec-h2{font-size:40px;font-weight:800;color:#2b2b2b;line-height:1.2;margin-bottom:24px}
+.sec-sep{border:none;border-top:1px solid var(--border);margin-bottom:36px}
+.about-intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-intro img{width:100%;border-radius:20px;box-shadow:0 16px 48px rgba(0,0,0,.1)}
+.about-intro-txt h3{font-size:24px;font-weight:700;margin-bottom:20px;line-height:1.4}
+.about-intro-txt p{font-size:15px;color:#6b5e5e;line-height:1.8;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.stat{background:var(--light);border-radius:16px;padding:28px 24px;text-align:center}
+.stat-n{font-size:42px;font-weight:800;color:var(--red);font-family:'Raleway',sans-serif}
+.stat-l{font-size:14px;color:#6b5e5e;margin-top:4px}
+.tabs-sec{background:var(--light);padding:70px 0}
+.tabs-nav{display:flex;gap:4px;margin-bottom:0;flex-wrap:wrap}
+.tab-btn{padding:16px 24px;font-size:16px;font-weight:600;font-family:'Raleway',sans-serif;color:#6b5e5e;background:#fff;border:none;cursor:pointer;border-radius:12px;transition:color .2s,background .2s}
+.tab-btn.active{color:var(--red);background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.tab-content{padding:36px;background:#fff;border-radius:0 16px 16px 16px;margin-top:4px}
+.tab-pane{display:none;font-size:15px;color:#6b5e5e;line-height:1.8}
+.tab-pane.active{display:block}
+.tab-pane h4{font-size:22px;font-weight:700;color:#2b2b2b;margin-bottom:16px}
+.certs{padding:70px 0}
+.certs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:32px}
+.cert{background:var(--light);border-radius:16px;padding:32px 24px;text-align:center}
+.cert-ic{width:56px;height:56px;background:var(--red);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:#fff}
+.cert h4{font-size:16px;font-weight:700;margin-bottom:8px}
+.cert p{font-size:13px;color:#6b5e5e;line-height:1.6}
+.fw{background:var(--mid);line-height:0}
+.fw svg{display:block;width:100%}
+.footer{background:var(--mid);padding:48px 0 72px}
+.fcols{max-width:1442px;margin:0 auto;padding:0 72px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.4fr .8fr;gap:40px}
+.fc h5{font-size:18px;font-weight:700;color:var(--red);font-family:'Raleway',sans-serif;margin-bottom:24px;font-style:italic}
+.fc-info p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:4px}
+.fc-info a{color:rgba(255,255,255,.75)}
+.fc-info a:hover{color:#fff}
+.fc-ph{font-size:17px;font-weight:700;color:#fff;margin-top:14px;margin-bottom:4px}
+.fc-hr{font-size:13px;color:rgba(255,255,255,.55)}
+.fc ul{list-style:none}
+.fc ul li{margin-bottom:16px}
+.fc ul a{font-size:13.5px;color:rgba(255,255,255,.75);display:block;transition:color .2s}
+.fc ul a:hover{color:#fff}
+.fbar{background:#272727}
+.fbar-in{max-width:1442px;margin:0 auto;padding:16px 72px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.fbar-logo img{height:36px}
+.fbar-tag{flex:1;padding-left:20px;font-size:20px;font-weight:700;color:#fff;font-family:'Raleway',sans-serif;border-left:1px solid rgba(255,255,255,.15)}
+.fbar-call{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:14px;font-weight:600;padding:12px 24px;border:2px solid rgba(255,255,255,.45);border-radius:3px;transition:background .2s,border-color .2s}
+.fbar-call:hover{background:var(--red);border-color:var(--red)}
+.fcopy{background:var(--mid);border-top:1px solid #111;padding:24px 0}
+.fcopy-in{max-width:1442px;margin:0 auto;padding:0 72px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.copy-t{font-size:13px;color:rgba(224,224,224,.4)}
+.socs{display:flex;gap:8px}
+.soc{width:34px;height:34px;border-radius:7px;background:#2b2b2b;display:flex;align-items:center;justify-content:center;color:#ccc;transition:background .2s,color .2s}
+.soc:hover{background:var(--red);color:#fff}
+.soc svg{width:15px;height:15px}
+@media(max-width:1100px){
+  #hdr{padding:16px 30px}
+  .h-nav,.h-cta{display:none}
+  .ham{display:block}
+  .page-hero{padding:60px 30px}
+  .page-hero h1{font-size:38px}
+  .sec-in{padding:0 30px}
+  .about-intro{grid-template-columns:1fr}
+  .certs-grid{grid-template-columns:repeat(2,1fr)}
+  .fcols{padding:0 30px;grid-template-columns:repeat(2,1fr)}
+  .fbar-in{padding:16px 30px}
+  .fcopy-in{padding:0 30px}
+}
+@media(max-width:640px){
+  #hdr{padding:14px 16px}
+  .page-hero{padding:50px 16px}
+  .page-hero h1{font-size:28px}
+  .sec-in{padding:0 16px}
+  .stats{grid-template-columns:1fr}
+  .certs-grid{grid-template-columns:1fr}
+  .fcols{padding:0 16px;grid-template-columns:1fr}
+  .fbar-in{padding:16px;flex-direction:column;align-items:flex-start}
+  .fbar-tag{border-left:none;padding-left:0;font-size:16px}
+  .fcopy-in{padding:0 16px;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+<div class="h-in">
+  <a href="index.html" class="h-logo"><img src="https://efsan.com/wp-content/uploads/2025/05/efsan-logo.png" alt="Efsan"></a>
+  <nav class="h-nav">
+    <div class="ni"><a href="index.html">Home</a></div>
+    <div class="ni"><a href="about.html" style="color:#a11e21;border-bottom-color:#a11e21">About Us</a></div>
+    <div class="ni"><a href="products.html">Products</a></div>
+    <div class="ni"><a href="solutions.html">Solutions</a></div>
+    <div class="ni"><a href="blog.html">Blog</a></div>
+  </nav>
+  <a href="https://efsan.com/en/contact/" class="h-cta">Contact →</a>
+  <button class="ham" onclick="toggleMob()" aria-label="Menu">
+    <svg id="hico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <svg id="cico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+</div>
+<div class="mob-menu" id="mob-menu">
+  <div class="mob-inner">
+    <div class="mob-item"><a href="index.html">Home</a></div>
+    <div class="mob-item"><a href="about.html">About Us</a></div>
+    <div class="mob-item"><a href="products.html">Products</a></div>
+    <div class="mob-item"><a href="solutions.html">Solutions</a></div>
+    <div class="mob-item"><a href="blog.html">Blog</a></div>
+    <div class="mob-item"><a href="https://efsan.com/en/contact/">Contact</a></div>
+  </div>
+</div>
+</header>
+
+<div class="page-hero">
+  <div class="page-hero-ct">
+    <p>Who We Are</p>
+    <h1>About Efsan<br>Machine Industry</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>About Us</div>
+  </div>
+</div>
+
+<section class="sec" id="about">
+<div class="sec-in">
+  <p class="sec-eye">Our Story</p>
+  <h2 class="sec-h2">25 Years of Engineering Excellence</h2>
+  <hr style="border:none;border-top:1px solid #e0e0e0;margin-bottom:40px">
+  <div class="about-intro">
+    <img src="https://efsan.com/wp-content/uploads/2025/05/MVR-Fan-Hakkimizda.jpg" alt="Efsan Factory" loading="lazy">
+    <div class="about-intro-txt">
+      <h3>EFSAN Machine Industry and Trade Co., Ltd. — A Leader in Industrial Fan Technology</h3>
+      <p>Founded with a passion for engineering excellence, EFSAN Machine Industry and Trade Co., Ltd. has grown to become one of Turkey's most trusted manufacturers of industrial fan systems. With over 25 years of experience, we combine advanced technology with deep engineering expertise to deliver reliable air management solutions to industries worldwide.</p>
+      <p>We manufacture industrial fan systems, complete fan units, control panels, soundproof enclosures, and silencer systems. Our products are designed to meet the most demanding industrial requirements, from standard radial fans to specialized MVR blower systems.</p>
+      <p>Our high-performance radial fans can reach a flow rate of up to <strong>1,800,000 m³/h</strong> and can operate at pressures of up to <strong>45 kPa</strong> in single-stage models and <strong>160 kPa</strong> in multi-stage models.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-n">25+</div><div class="stat-l">Years of Experience</div></div>
+        <div class="stat"><div class="stat-n">1000+</div><div class="stat-l">Projects Completed</div></div>
+        <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Countries Served</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="tabs-sec" id="vision">
+<div class="sec-in">
+  <p class="sec-eye">Our Principles</p>
+  <h2 class="sec-h2">Vision, Mission & Quality Policy</h2>
+  <hr style="border:none;border-top:1px solid #e0e0e0;margin-bottom:32px">
+  <div class="tabs-nav">
+    <button class="tab-btn active" onclick="showTab('vision',this)">Our Vision</button>
+    <button class="tab-btn" onclick="showTab('mission',this)" id="mission">Our Mission</button>
+    <button class="tab-btn" onclick="showTab('quality',this)" id="quality">Our Quality Policy</button>
+  </div>
+  <div class="tab-content">
+    <div class="tab-pane active" id="tp-vision">
+      <h4>Our Vision</h4>
+      <p>To produce high quality, efficient and energy saving fan solutions by combining technology and engineering. To be a customer-oriented, environmentally sensitive, continuously developing company that sets the standard for industrial fan manufacturing globally.</p>
+      <p style="margin-top:16px">We aim to be the first choice of our customers in all sectors that require fan and blower solutions, thanks to our innovative approach and deep engineering knowledge. Our vision is to create fan systems that not only meet the performance requirements of today but are also prepared for the challenges of tomorrow.</p>
+    </div>
+    <div class="tab-pane" id="tp-mission">
+      <h4>Our Mission</h4>
+      <p>To provide fan systems and equipment needed by industrial organizations in a timely and complete manner. To be a reliable and innovative brand in the sector by prioritizing quality, customer satisfaction and sustainability.</p>
+      <p style="margin-top:16px">Our mission is to deliver industrial air management solutions that exceed expectations in performance, durability, and energy efficiency. We achieve this through continuous investment in R&D, close collaboration with our customers, and strict adherence to quality management principles.</p>
+    </div>
+    <div class="tab-pane" id="tp-quality">
+      <h4>Our Quality Policy</h4>
+      <p>Our basic principle is to provide our customers with reliable and high quality products that comply with international standards. We improve our product and service quality through continuous R&D activities and comprehensive testing protocols.</p>
+      <p style="margin-top:16px">We continuously improve our quality management system and ensure full compliance with all legal and sectoral requirements. Every fan that leaves our factory undergoes rigorous quality checks to ensure it meets our strict performance criteria and safety standards.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="certs">
+<div class="sec-in">
+  <p class="sec-eye">Certifications</p>
+  <h2 class="sec-h2">Quality Certificates</h2>
+  <hr style="border:none;border-top:1px solid #e0e0e0;margin-bottom:32px">
+  <div class="certs-grid">
+    <div class="cert"><div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><h4>ISO 9001:2015</h4><p>Quality Management System certified according to international standards</p></div>
+    <div class="cert"><div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg></div><h4>CE Marking</h4><p>European conformity mark for products sold in the European Economic Area</p></div>
+    <div class="cert"><div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12l2 2 4-4"/></svg></div><h4>ATEX Certification</h4><p>Explosive atmospheres certification for ex-proof fan systems</p></div>
+    <div class="cert"><div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h4>API 673</h4><p>Centrifugal fans for petroleum, chemical and gas industry services</p></div>
+  </div>
+</div>
+</section>
+
+<div class="fw"><svg viewBox="0 0 1440 80" height="80" preserveAspectRatio="none"><path fill="#191919" d="M0,80 L0,40 Q360,0 720,40 Q1080,80 1440,20 L1440,80 Z"/></svg></div>
+<footer class="footer"><div class="fcols"><div class="fc"><h5>Contact Information</h5><div class="fc-info"><p>Topraklik Mah. Kayalık Cad.<br>No:41/1 Inci Plaza Kat:6 D:11<br>Pamukkale / Denizli</p><p style="margin-top:10px"><a href="mailto:info@efsan.com">info@efsan.com</a></p></div><div class="fc-ph">+90 258 264 00 76</div><div class="fc-hr">Monday – Friday | 08:00 – 18:00</div></div><div class="fc"><h5>Services</h5><ul><li><a href="https://efsan.com/en/services/engineering-design-optimization/">Engineering / Design</a></li><li><a href="https://efsan.com/en/services/maintenance-service-spare-parts/">Maintenance / Spare Parts</a></li><li><a href="https://efsan.com/en/services/test-measurement/">Test / Measurement</a></li><li><a href="https://efsan.com/en/services/assembly-commissioning/">Assembly / Commissioning</a></li></ul></div><div class="fc"><h5>Products</h5><ul><li><a href="products.html#ccr">CCR Blower Unit</a></li><li><a href="products.html#mvr">MVR Blower</a></li><li><a href="products.html#radial">Radial Fans</a></li><li><a href="products.html#exproof">Ex-Proof Fan</a></li><li><a href="products.html#turbo">Turbo Compressor</a></li></ul></div><div class="fc"><h5>Solutions</h5><ul><li><a href="solutions.html#oilgas">Oil & Gas</a></li><li><a href="solutions.html#chemical">Chemical Industry</a></li><li><a href="solutions.html#cement">Cement Plant</a></li><li><a href="solutions.html#power">Power Plant</a></li></ul></div><div class="fc"><h5>Information</h5><ul><li><a href="about.html">About Us</a></li><li><a href="blog.html">Blog</a></li><li><a href="https://efsan.com/en/projects/">Projects</a></li><li><a href="https://efsan.com/en/contact/">Contact</a></li></ul></div></div></footer>
+<div class="fbar"><div class="fbar-in"><div class="fbar-logo"><a href="index.html"><img src="https://efsan.com/wp-content/uploads/2025/05/efsan-logo-2.png" alt="Efsan"></a></div><div class="fbar-tag">25 Years of Experience and Engineering to Manage the Air</div><a href="https://efsan.com/en/contact/" class="fbar-call">Call Us →</a></div></div>
+<div class="fcopy"><div class="fcopy-in"><p class="copy-t">© 2012 - 2026 EFSAN MAKİNA SAN. and TİC. LTD. ŞTİ. All Rights Reserved</p><div class="socs"><a href="https://www.facebook.com/efsanmak" class="soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a><a href="https://www.linkedin.com/company/efsanmachine/" class="soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a></div></div></div>
+
+<script>
+let mo=false;
+function toggleMob(){mo=!mo;document.getElementById('mob-menu').classList.toggle('open',mo);document.getElementById('hico').style.display=mo?'none':'block';document.getElementById('cico').style.display=mo?'block':'none';}
+function showTab(id,btn){document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tp-'+id).classList.add('active');btn.classList.add('active');}
+</script>
+</body>
+</html>
